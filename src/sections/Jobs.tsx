@@ -4,9 +4,21 @@ import { ArrowUpRight, BriefcaseBusiness } from 'lucide-react';
 export function Jobs() {
   useEffect(() => {
     const previousTitle = document.title;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const previousDescription = description?.content;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const previousCanonical = canonical?.href;
+
     document.title = 'Jobs | Conveyor Track';
+    if (description) {
+      description.content = 'View current career opportunities at Conveyor Track. No open vacancies are listed at this time.';
+    }
+    if (canonical) canonical.href = 'https://www.conveyortrack.co.za/jobs';
+
     return () => {
       document.title = previousTitle;
+      if (description && previousDescription !== undefined) description.content = previousDescription;
+      if (canonical && previousCanonical) canonical.href = previousCanonical;
     };
   }, []);
 
