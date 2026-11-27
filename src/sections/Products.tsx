@@ -1,4 +1,6 @@
 import {
+  ChevronLeft,
+  ChevronRight,
   CircleDot,
   Disc,
   Frame,
@@ -9,6 +11,7 @@ import {
   ShieldAlert,
   Zap,
 } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
 
 const supplyRange = [
   { icon: MoveRight, name: 'Conveyor Belts', detail: 'Heavy-duty belts for varied applications' },
@@ -38,6 +41,8 @@ function startProductEnquiry(productName: string) {
 }
 
 export function Products() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
+
   return (
     <section id="products" className="relative overflow-hidden bg-[#f2f0eb] py-24 lg:py-32">
       <div className="pointer-events-none absolute right-0 top-0 h-full w-1/3 bg-white/45" aria-hidden="true" />
@@ -94,39 +99,61 @@ export function Products() {
               <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-dark/50 sm:text-xs">A closer look</p>
               <h3 className="font-condensed text-3xl font-bold uppercase text-brand-dark sm:text-4xl">Crucial products</h3>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-brand-dark/60">
-              Select a product to start an enquiry. We’ll include it in your message so you can add details and request a quote.
-            </p>
+            <div className="flex items-center justify-between gap-4 sm:justify-end">
+              <p className="text-xs text-brand-dark/55 sm:text-right">Swipe or use arrows to browse</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  aria-label="Scroll featured products left"
+                  onClick={() => emblaApi?.scrollPrev()}
+                  className="flex h-11 w-11 items-center justify-center bg-brand-dark text-white transition-colors hover:bg-brand-orange hover:text-brand-dark"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Scroll featured products right"
+                  onClick={() => emblaApi?.scrollNext()}
+                  className="flex h-11 w-11 items-center justify-center bg-brand-dark text-white transition-colors hover:bg-brand-orange hover:text-brand-dark"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {featuredProducts.map((item) => (
-              <article key={item.name} className="group flex flex-col border border-brand-dark/10 bg-white transition-shadow duration-300 hover:shadow-industrial">
-                <div className="relative aspect-[4/3] overflow-hidden bg-white">
-                  <img
-                    src={item.src}
-                    alt={item.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute left-3 top-3 bg-brand-dark px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-white">
-                    {item.type}
-                  </span>
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="-ml-4 flex touch-pan-y">
+              {featuredProducts.map((item) => (
+                <div key={item.name} className="min-w-0 flex-[0_0_88%] pl-4 sm:flex-[0_0_52%] lg:flex-[0_0_34%]">
+                  <article className="group flex h-full flex-col border border-brand-dark/10 bg-white transition-shadow duration-300 hover:shadow-industrial">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-white">
+                      <img
+                        src={item.src}
+                        alt={item.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 bg-brand-dark px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-white">
+                        {item.type}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <h4 className="mb-4 font-condensed text-xl font-bold text-brand-dark">{item.name}</h4>
+                      <button
+                        type="button"
+                        aria-label={`Enquire about ${item.name}`}
+                        onClick={() => startProductEnquiry(item.name)}
+                        className="mt-auto flex min-h-11 w-full items-center justify-between gap-2 bg-brand-dark px-4 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange hover:text-brand-dark"
+                      >
+                        Enquire about this product
+                        <MoveRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </article>
                 </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <h4 className="mb-4 font-condensed text-xl font-bold text-brand-dark">{item.name}</h4>
-                  <button
-                    type="button"
-                    aria-label={`Enquire about ${item.name}`}
-                    onClick={() => startProductEnquiry(item.name)}
-                    className="mt-auto flex min-h-11 w-full items-center justify-between gap-2 bg-brand-dark px-4 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange hover:text-brand-dark"
-                  >
-                    Enquire about this product
-                    <MoveRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
