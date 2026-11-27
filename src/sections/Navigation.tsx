@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Products', href: '#products' },
-  { label: 'Our work', href: '#gallery' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Products', href: '/#products' },
+  { label: 'Our work', href: '/#gallery' },
+  { label: 'Jobs', href: '/jobs' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Navigation() {
@@ -28,11 +29,6 @@ export function Navigation() {
     };
   }, [isMobileMenuOpen]);
 
-  const scrollToSection = (href: string) => {
-    setIsMobileMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <>
       <nav
@@ -40,8 +36,8 @@ export function Navigation() {
         className="sticky top-0 z-50 h-20 border-b border-black/10 bg-white text-brand-dark shadow-md"
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-16 xl:px-24">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          <a
+            href="/"
             className="flex items-center"
             aria-label="Conveyor Track home"
           >
@@ -50,7 +46,7 @@ export function Navigation() {
               alt="Conveyor Track"
               className="h-12 w-auto object-contain"
             />
-          </button>
+          </a>
 
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center leading-none lg:hidden">
             <span className="text-sm font-bold uppercase">Level 1</span>
@@ -59,13 +55,13 @@ export function Navigation() {
 
           <div className="hidden items-center gap-7 lg:flex">
             {navLinks.map((link) => (
-              <button
+              <a
                 key={link.label}
-                onClick={() => scrollToSection(link.href)}
+                href={link.href}
                 className="text-xs font-bold uppercase tracking-[0.13em] opacity-85 transition-opacity hover:opacity-100"
               >
                 {link.label}
-              </button>
+              </a>
             ))}
             <a
               href="tel:+27649865970"
@@ -99,15 +95,16 @@ export function Navigation() {
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Explore Conveyor Track</p>
           <div className="divide-y divide-white/15 border-y border-white/15">
             {navLinks.map((link, index) => (
-              <button
+              <a
                 key={link.label}
-                onClick={() => scrollToSection(link.href)}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
                 tabIndex={isMobileMenuOpen ? 0 : -1}
                 className="flex w-full items-center justify-between py-4 text-left font-condensed text-3xl font-bold uppercase"
               >
                 <span>{link.label}</span>
                 <span className="text-sm font-normal text-white/40">0{index + 1}</span>
-              </button>
+              </a>
             ))}
           </div>
           <a

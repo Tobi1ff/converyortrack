@@ -1,10 +1,11 @@
 import { MoveRight, Facebook } from 'lucide-react';
 
 const quickLinks = [
-  { label: 'About Us', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Products', href: '#products' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Products', href: '/#products' },
+  { label: 'Jobs', href: '/jobs' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 const services = [
@@ -15,13 +16,6 @@ const services = [
 ];
 
 export function Footer() {
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <footer className="bg-brand-dark border-t border-brand-dark/10">
       {/* Main Footer */}
@@ -64,12 +58,12 @@ export function Footer() {
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
-                    <button
-                      onClick={() => scrollToSection(link.href)}
+                    <a
+                      href={link.href}
                       className="text-gray-300 hover:text-brand-orange transition-colors duration-300"
                     >
                       {link.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
