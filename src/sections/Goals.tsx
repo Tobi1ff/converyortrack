@@ -1,125 +1,87 @@
-import { useEffect, useRef, useState } from 'react';
-import { Target, TrendingUp, Heart } from 'lucide-react';
+import { Heart, Target, TrendingUp } from 'lucide-react';
 
 const goals = [
   {
     icon: Target,
-    title: 'Expand Offerings',
-    description: 'To expand our product and service offerings to meet the evolving needs of our customers.',
+    number: '01',
+    title: 'Expand our offering',
+    description: 'Grow our product and service range to meet the changing needs of our customers.',
   },
   {
     icon: TrendingUp,
-    title: 'Increase Market Share',
-    description: 'To increase our market share in the region through strategic partnerships and marketing initiatives.',
+    number: '02',
+    title: 'Grow our presence',
+    description: 'Increase our regional market share through strategic partnerships and focused marketing.',
   },
   {
     icon: Heart,
-    title: 'Maintain Excellence',
-    description: 'To maintain a high level of customer satisfaction through exceptional service delivery.',
+    number: '03',
+    title: 'Keep raising the standard',
+    description: 'Maintain high customer satisfaction through dependable, exceptional service.',
   },
 ];
 
 export function Goals() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-brand-orange overflow-hidden"
-    >
-      {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full translate-x-1/3 translate-y-1/3" />
+    <section className="relative overflow-hidden bg-[#111414] py-24 text-white lg:py-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+        }}
+      />
+      <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-brand-orange/20" aria-hidden="true" />
 
-      <div className="relative z-10 px-6 sm:px-8 lg:px-16 xl:px-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Left Content */}
-            <div>
-              <div
-                className={`inline-block bg-brand-concrete text-white px-4 py-1 font-condensed font-bold text-sm mb-4 transition-all duration-600 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                }`}
-              >
-                OUR COMMITMENT
-              </div>
-              <h2
-                className={`font-condensed text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-concrete mb-6 transition-all duration-800 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: '0.1s' }}
-              >
-                OUR GOALS
-              </h2>
-              <p
-                className={`text-lg text-brand-concrete/80 mb-8 transition-all duration-800 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: '0.2s' }}
-              >
-                We are driven by a passion for delivering exceptional quality, service, and value. Our goals reflect our commitment to growth and excellence.
-              </p>
-
-              {/* Tagline */}
-              <div
-                className={`bg-brand-concrete text-white p-8 transition-all duration-800 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: '0.3s' }}
-              >
-                <p className="font-condensed text-2xl font-bold text-brand-orange mb-2">
-                  "Empowering Progress, One Conveyor at a Time"
-                </p>
-                <p className="text-gray-400 text-sm">
-                  Join us on our journey to empower progress in the industries we serve.
-                </p>
-              </div>
-            </div>
-
-            {/* Right - Goals Cards */}
-            <div className="space-y-6">
-              {goals.map((goal, index) => (
-                <div
-                  key={goal.title}
-                  className={`group bg-white shadow-industrial p-6 flex items-start gap-6 transition-all duration-600 ${
-                    isVisible ? 'translate-x-0 opacity-100' : 'translate-x-12 opacity-0'
-                  }`}
-                  style={{ transitionDelay: `${0.4 + index * 0.1}s` }}
-                >
-                  <div className="w-14 h-14 bg-brand-orange flex items-center justify-center flex-shrink-0 group-hover:bg-brand-concrete transition-colors duration-300">
-                    <goal.icon className="h-7 w-7 text-brand-concrete group-hover:text-brand-orange transition-colors duration-300" />
-                  </div>
-                  <div>
-                    <h3 className="font-condensed text-xl font-bold text-brand-concrete mb-2">
-                      {goal.title}
-                    </h3>
-                    <p className="text-brand-gray text-sm leading-relaxed">
-                      {goal.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-16 xl:px-24">
+        <div className="mb-12 flex flex-col gap-7 border-b border-white/15 pb-10 md:mb-16 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-brand-orange sm:text-sm">
+              <span className="h-px w-8 bg-brand-orange" />
+              Our direction
+            </p>
+            <h2 className="font-condensed text-6xl font-bold uppercase leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+              Our <span className="text-brand-orange">goals</span>
+            </h2>
           </div>
+          <p className="max-w-lg text-base leading-relaxed text-white/65 sm:text-lg">
+            We are working to grow our offering and strengthen the service we bring to the industries we support.
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
+          {goals.map((goal) => (
+            <article
+              key={goal.number}
+              className="group relative flex min-h-[290px] flex-col border-t-4 border-brand-orange bg-[#f2f0eb] p-6 text-brand-dark transition-transform duration-300 hover:-translate-y-1 sm:p-8"
+            >
+              <div className="mb-10 flex items-center justify-between">
+                <span className="font-condensed text-sm font-bold tracking-[0.18em] text-brand-gray">{goal.number}</span>
+                <div className="flex h-12 w-12 items-center justify-center bg-brand-dark text-brand-orange transition-colors group-hover:bg-brand-orange group-hover:text-brand-dark">
+                  <goal.icon className="h-6 w-6" strokeWidth={1.8} />
+                </div>
+              </div>
+              <h3 className="mb-3 max-w-[15ch] font-condensed text-2xl font-bold uppercase leading-tight sm:text-3xl">
+                {goal.title}
+              </h3>
+              <p className="mt-auto max-w-sm text-sm leading-relaxed text-brand-dark/65 sm:text-base">
+                {goal.description}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 flex flex-col gap-3 border-l-4 border-brand-orange pl-5 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:pl-7">
+          <div>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-brand-orange sm:text-xs">Our commitment</p>
+            <p className="font-condensed text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+              “Empowering Progress, One Conveyor at a Time”
+            </p>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-white/55 sm:text-right">
+            Join us on our journey to empower progress in the industries we serve.
+          </p>
         </div>
       </div>
     </section>
