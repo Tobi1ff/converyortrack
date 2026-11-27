@@ -205,6 +205,17 @@ export function Products() {
                           <img src={item.src} alt={item.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         </div>
                         <h4 className="font-condensed text-lg font-bold text-brand-dark text-center">{item.name}</h4>
+                        <button
+                          type="button"
+                          aria-label={`Enquire about ${item.name}`}
+                          onClick={() => {
+                            window.dispatchEvent(new CustomEvent('product-enquiry', { detail: item.name }));
+                            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className="mt-4 flex min-h-11 w-full items-center justify-center bg-brand-dark px-3 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange hover:text-brand-dark"
+                        >
+                          Enquire about this product
+                        </button>
                       </div>
                     </div>
                   ))}

@@ -52,6 +52,7 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [message, setMessage] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -73,6 +74,16 @@ export function Contact() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const handleProductEnquiry = (event: Event) => {
+      const productName = (event as CustomEvent<string>).detail;
+      setMessage(`Hello, I would like a quotation for ${productName}. Please contact me with pricing and availability.`);
+    };
+
+    window.addEventListener('product-enquiry', handleProductEnquiry);
+    return () => window.removeEventListener('product-enquiry', handleProductEnquiry);
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -88,6 +99,7 @@ export function Contact() {
       if (response.ok) {
         setIsSubmitted(true);
         formRef.current?.reset();
+        setMessage('');
         // Reset success state after 5 seconds
         setTimeout(() => setIsSubmitted(false), 5000);
       } else {
@@ -291,6 +303,8 @@ export function Contact() {
                     name="message"
                     placeholder="How can we help you?"
                     rows={5}
+                      value={message}
+                      onChange={(event) => setMessage(event.target.value)}
                     className="bg-white/10 border-white/20 text-white placeholder:text-gray-500 focus:border-brand-orange focus:ring-brand-orange resize-none"
                     required
                   />
