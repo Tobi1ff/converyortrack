@@ -131,11 +131,12 @@ export function Gallery() {
               {allImages.map((image, index) => (
                 <div
                   key={`${image.src}-${index}`}
+                  aria-hidden={index >= galleryImages.length}
                   className="group relative flex-shrink-0 w-72 sm:w-80 lg:w-96 h-48 sm:h-56 lg:h-64 overflow-hidden cursor-pointer"
                 >
                   <img
                     src={image.src}
-                    alt={image.alt}
+                    alt={index >= galleryImages.length ? '' : image.alt}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                   />
@@ -151,6 +152,7 @@ export function Gallery() {
 
         {/* Second Row - Left to Right (Opposite direction) */}
         <div
+          aria-hidden="true"
           className={`relative mt-4 transition-all duration-1000 ${
             isVisible ? 'opacity-100' : 'opacity-0'
           }`}
