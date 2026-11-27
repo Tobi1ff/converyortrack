@@ -47,12 +47,34 @@ const contactInfo = [
   },
 ];
 
+const productOptions = [
+  'Conveyor Belts',
+  'Motors',
+  'Idlers',
+  'Idler Sets',
+  'Pulleys',
+  'Conveyor Pulleys',
+  'Impact Systems',
+  'Conveyor Frames',
+  'Belt Scrapers',
+  'Rollers',
+  'Conveyor Rollers',
+  'Steering Frames',
+  'Helical Gearboxes',
+  'Lagged Pulleys',
+  'Troughing Idlers',
+  'Other / not sure',
+];
+
 export function Contact() {
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [message, setMessage] = useState('');
+  const [enquiryType, setEnquiryType] = useState('');
+  const [selectedProduct, setSelectedProduct] = useState('');
+  const [contactPreference, setContactPreference] = useState('No preference');
   const formRef = useRef<HTMLFormElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -77,6 +99,8 @@ export function Contact() {
   useEffect(() => {
     const handleProductEnquiry = (event: Event) => {
       const productName = (event as CustomEvent<string>).detail;
+      setEnquiryType('Product quote');
+      setSelectedProduct(productName);
       setMessage(`Hello, I would like a quotation for ${productName}. Please contact me with pricing and availability.`);
     };
 
@@ -100,6 +124,9 @@ export function Contact() {
         setIsSubmitted(true);
         formRef.current?.reset();
         setMessage('');
+        setEnquiryType('');
+        setSelectedProduct('');
+        setContactPreference('No preference');
         // Reset success state after 5 seconds
         setTimeout(() => setIsSubmitted(false), 5000);
       } else {
@@ -253,7 +280,7 @@ export function Contact() {
                   SEND US A MESSAGE
                 </h3>
 
-                <div className="grid sm:grid-cols-2 gap-6 mb-6">
+                <div className="mb-6 grid gap-6 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-gray-400">
                       Name
@@ -267,6 +294,20 @@ export function Contact() {
                     />
                   </div>
                   <div className="space-y-2">
+                    <Label htmlFor="company" className="text-gray-400">
+                      Company <span className="text-gray-500">(optional)</span>
+                    </Label>
+                    <Input
+                      id="company"
+                      name="company"
+                      placeholder="Company name"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-500 focus:border-brand-orange focus:ring-brand-orange"
+                    />
+                  </div>
+                </div>
+
+                <div className="mb-6 grid gap-6 sm:grid-cols-2">
+                  <div className="space-y-2">
                     <Label htmlFor="email" className="text-gray-400">
                       Email
                     </Label>
@@ -279,20 +320,76 @@ export function Contact() {
                       required
                     />
                   </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="text-gray-400">
+                      Phone {contactPreference === 'Phone' && <span className="text-brand-orange">(required)</span>}
+                    </Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="Your phone number"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-500 focus:border-brand-orange focus:ring-brand-orange"
+                      required={contactPreference === 'Phone'}
+                    />
+                  </div>
                 </div>
 
-                <div className="space-y-2 mb-6">
-                  <Label htmlFor="phone" className="text-gray-400">
-                    Phone
-                  </Label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="Your phone number"
-                    className="bg-white/10 border-white/20 text-white placeholder:text-gray-500 focus:border-brand-orange focus:ring-brand-orange"
-                  />
+                <div className="mb-6 grid gap-6 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="enquiry_type" className="text-gray-400">What do you need help with?</Label>
+                    <select
+                      id="enquiry_type"
+                      name="enquiry_type"
+                      value={enquiryType}
+                      onChange={(event) => {
+                        setEnquiryType(event.target.value);
+                        if (event.target.value !== 'Product quote') setSelectedProduct('');
+                      }}
+                      required
+                      className="h-10 w-full border border-white/20 bg-[#252525] px-3 text-sm text-white outline-none transition-colors focus:border-brand-orange focus:ring-1 focus:ring-brand-orange"
+                    >
+                      <option value="" disabled>Select an enquiry type</option>
+                      <option value="Product quote">Product quote</option>
+                      <option value="Belt repair">Conveyor belt repair</option>
+                      <option value="Plant maintenance">Plant maintenance</option>
+                      <option value="Custom solution">Customized solution</option>
+                      <option value="Mine-Shield">Mine-Shield belt repair</option>
+                      <option value="Other">Other enquiry</option>
+                    </select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="contact_preference" className="text-gray-400">Preferred contact method</Label>
+                    <select
+                      id="contact_preference"
+                      name="contact_preference"
+                      value={contactPreference}
+                      onChange={(event) => setContactPreference(event.target.value)}
+                      className="h-10 w-full border border-white/20 bg-[#252525] px-3 text-sm text-white outline-none transition-colors focus:border-brand-orange focus:ring-1 focus:ring-brand-orange"
+                    >
+                      <option>No preference</option>
+                      <option>Email</option>
+                      <option>Phone</option>
+                    </select>
+                  </div>
                 </div>
+
+                {enquiryType === 'Product quote' && (
+                  <div className="mb-6 space-y-2">
+                    <Label htmlFor="product" className="text-gray-400">Which product?</Label>
+                    <select
+                      id="product"
+                      name="product"
+                      value={selectedProduct}
+                      onChange={(event) => setSelectedProduct(event.target.value)}
+                      required
+                      className="h-10 w-full border border-white/20 bg-[#252525] px-3 text-sm text-white outline-none transition-colors focus:border-brand-orange focus:ring-1 focus:ring-brand-orange"
+                    >
+                      <option value="" disabled>Select a product</option>
+                      {productOptions.map((product) => <option key={product}>{product}</option>)}
+                    </select>
+                  </div>
+                )}
 
                 <div className="space-y-2 mb-8">
                   <Label htmlFor="message" className="text-gray-400">
@@ -303,8 +400,8 @@ export function Contact() {
                     name="message"
                     placeholder="How can we help you?"
                     rows={5}
-                      value={message}
-                      onChange={(event) => setMessage(event.target.value)}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
                     className="bg-white/10 border-white/20 text-white placeholder:text-gray-500 focus:border-brand-orange focus:ring-brand-orange resize-none"
                     required
                   />
@@ -358,7 +455,7 @@ export function Contact() {
                   ) : (
                     <span className="flex items-center gap-2">
                       <Send className="h-5 w-5" />
-                      SEND MESSAGE
+                      {enquiryType === 'Product quote' ? 'SEND QUOTE REQUEST' : 'SEND MESSAGE'}
                     </span>
                   )}
                 </Button>
