@@ -50,7 +50,7 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-brand-concrete overflow-hidden"
+      className="relative py-24 lg:py-32 bg-[#f2f0eb] overflow-hidden"
     >
       {/* Background Image */}
       <div className="absolute inset-0 opacity-10">
@@ -88,7 +88,7 @@ export function About() {
               ABOUT US
             </div>
             <h2
-              className={`font-condensed text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-concrete mb-6 transition-all duration-800 ${
+              className={`font-condensed text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-dark mb-6 transition-all duration-800 ${
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
               }`}
               style={{ transitionDelay: '0.1s' }}
@@ -165,7 +165,7 @@ export function About() {
           {/* Values Grid */}
           <div>
             <h3
-              className={`font-condensed text-2xl font-bold text-brand-concrete mb-8 transition-all duration-600 ${
+              className={`font-condensed text-2xl font-bold text-brand-dark mb-8 transition-all duration-600 ${
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
               }`}
               style={{ transitionDelay: '0.4s' }}

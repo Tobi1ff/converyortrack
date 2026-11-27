@@ -49,7 +49,7 @@ export function Services() {
     <section
       id="services"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-white overflow-hidden"
+      className="relative py-24 lg:py-32 bg-[#f2f0eb] overflow-hidden"
     >
       {/* Background Image */}
       <div className="absolute inset-0 opacity-10">
@@ -58,7 +58,7 @@ export function Services() {
           alt=""
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f2f0eb] via-transparent to-[#f2f0eb]" />
       </div>
 
       {/* Grain Overlay */}
@@ -100,11 +100,20 @@ export function Services() {
               {services.map((service, index) => (
                 <div
                   key={service.title}
-                  className={`group cursor-pointer transition-all duration-500 ${
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={activeService === index}
+                  className={`group block w-full cursor-pointer text-left transition-all duration-500 ${
                     isVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'
                   }`}
                   style={{ transitionDelay: `${0.3 + index * 0.1}s` }}
                   onClick={() => setActiveService(index)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setActiveService(index);
+                    }
+                  }}
                 >
                   <div
                     className={`p-6 border-l-4 transition-all duration-300 ${
@@ -182,11 +191,11 @@ export function Services() {
                   ))}
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-white/10">
-                  <div className="flex items-center justify-between">
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                     <div>
                       <div className="text-sm text-gray-400">Emergency Line</div>
-                      <div className="text-xl font-bold text-brand-orange">+27 64 986 5970</div>
+                      <a href="tel:+27731261959" className="text-xl font-bold text-brand-orange transition-colors hover:text-white">+27 73 126 1959</a>
                     </div>
                     <a
                       href="/ConveyorTrack_MineShield_Brochure_with_Email-1.pdf"

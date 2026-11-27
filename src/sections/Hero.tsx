@@ -1,171 +1,71 @@
-import { useEffect, useRef, useState } from 'react';
-import { Phone, ArrowRight, ChevronDown, Download } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowDown, ArrowUpRight, Phone } from 'lucide-react';
 
 export function Hero() {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [dividerAngle, setDividerAngle] = useState(75);
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const x = e.clientX / window.innerWidth;
-      const angle = 70 + x * 10;
-      setDividerAngle(angle);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about');
-    aboutSection?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section
-      ref={heroRef}
-      className="relative min-h-screen w-full overflow-hidden bg-brand-concrete"
-    >
-      {/* Background Image with Parallax */}
-      <div
-        className={`absolute inset-0 transition-all duration-1500 ${
-          isLoaded ? 'scale-100 blur-0' : 'scale-110 blur-md'
-        }`}
-        style={{
-          clipPath: `polygon(${dividerAngle}% 0, 100% 0, 100% 100%, ${dividerAngle - 15}% 100%)`,
-          transition: 'clip-path 0.3s ease-out',
-        }}
-      >
-        <img
-          src="/hero-bg.jpg"
-          alt="Industrial conveyor system"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-brand-concrete/90" />
-        <div className="absolute inset-0 bg-brand-concrete/40" />
-      </div>
+    <section className="relative min-h-[760px] h-[100svh] max-h-[1100px] overflow-hidden bg-brand-dark text-white">
+      <img
+        src="/hero-bg.jpg"
+        alt="Conveyor system operating at an industrial site"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#101111]/95 via-[#101111]/75 to-[#101111]/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#101111]/80 via-transparent to-[#101111]/15" />
+      <div className="absolute left-0 top-0 h-full w-2 bg-brand-orange" />
 
-      <div className="absolute inset-0 grain-overlay pointer-events-none" />
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pb-24 pt-28 sm:px-8 lg:px-16 xl:px-24">
+        <div className="max-w-4xl">
+          <div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-white/75 sm:text-sm">
+            <span className="h-px w-10 bg-brand-orange" />
+            Conveyor belt solutions · Limpopo, South Africa
+          </div>
+          <h1 className="max-w-4xl font-condensed text-6xl font-bold uppercase leading-[0.88] tracking-tight sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+            Keep material
+            <span className="mt-2 block text-brand-orange">moving.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
+            Conveyor belt supply, repairs and plant maintenance for mining, manufacturing and logistics operations.
+          </p>
 
-      {/* Content */}
-      <div className="relative z-10 min-h-screen flex items-center">
-        <div className="w-full px-6 sm:px-8 lg:px-16 xl:px-24">
-          <div className="max-w-2xl">
-            {/* Divider Line */}
-            <div
-              className={`absolute top-0 w-px bg-gradient-to-b from-transparent via-brand-orange to-transparent transition-all duration-1200 ${
-                isLoaded ? 'h-full opacity-100' : 'h-0 opacity-0'
-              }`}
-              style={{
-                left: `${dividerAngle - 7}%`,
-                transitionDelay: '0.3s',
-              }}
-            />
-
-            {/* Heading */}
-            <h1
-              className={`font-condensed text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-brand-dark leading-none tracking-tight transition-all duration-1000 ${
-                isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
-              }`}
-              style={{ transitionDelay: '0.2s' }}
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <button
+              onClick={() => scrollTo('services')}
+              className="group inline-flex min-h-14 items-center justify-center gap-3 bg-brand-orange px-7 font-bold uppercase tracking-wide text-brand-dark transition-colors hover:bg-white"
             >
-              CONVEYOR
-            </h1>
-            <h1
-              className={`font-condensed text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-brand-orange leading-none tracking-tight transition-all duration-1000 ${
-                isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
-              }`}
-              style={{ transitionDelay: '0.4s' }}
+              Explore our services
+              <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </button>
+            <a
+              href="tel:+27649865970"
+              className="inline-flex min-h-14 items-center justify-center gap-3 border border-white/40 bg-white/5 px-7 font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-brand-dark"
             >
-              BELT SOLUTIONS
-            </h1>
-
-            <p
-              className={`text-lg sm:text-xl text-brand-dark mb-8 max-w-lg transition-all duration-800 ${
-                isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-              }`}
-              style={{ transitionDelay: '0.6s' }}
-            >
-              High-performance maintenance & supply for mining, manufacturing, and logistics industries.
-            </p>
-
-            {/* CTA Buttons */}
-            <div
-              className={`flex flex-col sm:flex-row gap-4 mb-8 transition-all duration-800 ${
-                isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-              }`}
-              style={{ transitionDelay: '0.8s' }}
-            >
-              <Button
-                size="lg"
-                className="bg-brand-orange hover:bg-black text-white font-condensed text-lg px-8 py-6 animate-pulse-glow"
-                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                DISCOVER OUR SERVICES
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-brand-dark text-brand-dark hover:border-brand-orange hover:text-brand-orange hover:bg-brand-dark font-condensed text-lg px-8 py-6"
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                CONTACT US
-              </Button>
-
-              <Button asChild size="lg" className="bg-brand-dark text-white hover:bg-brand-orange hover:text-brand-dark font-condensed text-lg px-8 py-6">
-                <a href="/company-profile.pdf" download target="_blank" rel="noopener noreferrer">
-                  DOWNLOAD COMPANY PROFILE
-                  <Download className="ml-2 h-5 w-5" />
-                </a>
-              </Button>
-            </div>
-
-            {/* Contact Info */}
-            <div
-              className={`flex items-center gap-4 transition-all duration-800 ${
-                isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-              }`}
-              style={{ transitionDelay: '1s' }}
-            >
-              <div className="flex items-center gap-2 text-brand-dark">
-                <Phone className="h-5 w-5 text-brand-orange" />
-                <span className="font-bold">064 986 5970</span>
-              </div>
-              <div className="h-4 w-px bg-brand-dark/30" />
-              <span className="text-brand-orange font-condensed font-bold text-sm">24/7 EMERGENCY LINE</span>
-            </div>
+              <Phone className="h-4 w-4 text-brand-orange" />
+              064 986 5970
+            </a>
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <button
-        onClick={scrollToAbout}
-        className={`absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 hover:text-brand-orange transition-all duration-500 cursor-pointer ${
-          isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}
-        style={{ transitionDelay: '1.2s' }}
-      >
-        <span className="text-xs font-condensed tracking-widest">SCROLL</span>
-        <ChevronDown className="h-5 w-5 animate-bounce" />
-      </button>
+        <div className="absolute bottom-8 left-6 right-6 flex items-end justify-between border-t border-white/25 pt-5 sm:left-8 sm:right-8 lg:left-16 lg:right-16 xl:left-24 xl:right-24">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-white/75 sm:gap-x-12">
+            <span><strong className="mr-2 text-white">01</strong> Supply</span>
+            <span><strong className="mr-2 text-white">02</strong> Repair</span>
+            <span><strong className="mr-2 text-white">03</strong> Maintain</span>
+          </div>
+          <button
+            onClick={() => scrollTo('about')}
+            className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-brand-orange sm:flex"
+          >
+            Scroll to discover <ArrowDown className="h-4 w-4" />
+          </button>
+        </div>
 
-      {/* BBBEE Badge - Centered on Mobile, Top Right on Desktop */}
-      <div
-        className={`absolute top-8 left-1/2 -translate-x-1/2 md:left-auto md:right-8 md:translate-x-0 bg-brand-orange text-brand-concrete px-4 py-2 font-condensed font-bold text-sm transition-all duration-800 ${
-          isLoaded ? 'opacity-100' : 'opacity-0 -translate-y-4'
-        }`}
-        style={{ transitionDelay: '1s' }}
-      >
-        LEVEL 1 BBBEE
+        <div className="absolute right-6 top-28 border-l-2 border-brand-orange bg-brand-dark/65 px-4 py-3 backdrop-blur-sm sm:right-8 lg:right-16 xl:right-24">
+          <div className="text-lg font-bold leading-none">Level 1</div>
+          <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">BBBEE</div>
+        </div>
       </div>
     </section>
   );

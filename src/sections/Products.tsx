@@ -126,7 +126,7 @@ export function Products() {
             {products.map((product, index) => (
               <div
                 key={product.name}
-                className={`group relative bg-white border border-brand-dark/10 shadow-sm overflow-hidden transition-all duration-500 ${
+                className={`group relative bg-white border border-brand-dark/10 border-t-2 border-t-brand-orange shadow-sm overflow-hidden transition-all duration-500 hover:shadow-industrial ${
                   isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
                 }`}
                 style={{ transitionDelay: `${0.3 + index * 0.05}s` }}
@@ -211,10 +211,10 @@ export function Products() {
                 </div>
               </div>
               
-              <button onClick={scrollPrev} className="absolute left-0 top-1/2 -translate-y-1/2 bg-brand-dark text-white p-2 hover:bg-brand-orange transition-colors">
+              <button onClick={scrollPrev} aria-label="Show previous products" className="absolute left-0 top-1/2 -translate-y-1/2 bg-brand-dark text-white p-2 hover:bg-brand-orange transition-colors">
                 <ChevronLeft className="h-6 w-6" />
               </button>
-              <button onClick={scrollNext} className="absolute right-0 top-1/2 -translate-y-1/2 bg-brand-dark text-white p-2 hover:bg-brand-orange transition-colors">
+              <button onClick={scrollNext} aria-label="Show next products" className="absolute right-0 top-1/2 -translate-y-1/2 bg-brand-dark text-white p-2 hover:bg-brand-orange transition-colors">
                 <ChevronRight className="h-6 w-6" />
               </button>
             </div>

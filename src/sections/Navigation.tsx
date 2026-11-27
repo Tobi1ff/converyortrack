@@ -1,142 +1,119 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, Phone, X } from 'lucide-react';
 
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Products', href: '#products' },
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'Our work', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
+    if (!isMobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
 
   const scrollToSection = (href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
       <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-white shadow-industrial py-2 border-b border-brand-orange'
-          : 'bg-transparent py-3'
-      }`}
+        aria-label="Main navigation"
+        className="sticky top-0 z-50 h-20 border-b border-black/10 bg-white text-brand-dark shadow-md"
       >
-      <div className="px-6 sm:px-8 lg:px-16 xl:px-24">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-
-          {/* Logo */}
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-16 xl:px-24">
           <button
-            onClick={scrollToTop}
-            className="flex items-center group transition-transform duration-300 hover:scale-105"
-            aria-label="Back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center"
+            aria-label="Conveyor Track home"
           >
             <img
               src="/Conveyor_Track_logo_design.png"
               alt="Conveyor Track"
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center gap-7 lg:flex">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={() => scrollToSection(link.href)}
-                className={`${isScrolled ? 'text-brand-dark' : 'text-white'} hover:text-brand-orange font-condensed text-sm font-bold tracking-wider transition-colors duration-300`}
+                className="text-xs font-bold uppercase tracking-[0.13em] opacity-85 transition-opacity hover:opacity-100"
               >
-                {link.label.toUpperCase()}
+                {link.label}
+              </button>
+            ))}
+            <a
+              href="tel:+27649865970"
+              className="ml-1 inline-flex items-center gap-2 bg-brand-orange px-4 py-3 text-xs font-bold uppercase tracking-wide text-brand-dark transition-colors hover:bg-brand-dark hover:text-white"
+            >
+              <Phone className="h-4 w-4" />
+              Call our team
+            </a>
+          </div>
+
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="flex h-11 w-11 items-center justify-center lg:hidden"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobile-navigation"
+        className={`fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-brand-dark text-white transition-all duration-300 lg:hidden ${
+          isMobileMenuOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
+        }`}
+        aria-hidden={!isMobileMenuOpen}
+      >
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-8">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Explore Conveyor Track</p>
+          <div className="divide-y divide-white/15 border-y border-white/15">
+            {navLinks.map((link, index) => (
+              <button
+                key={link.label}
+                onClick={() => scrollToSection(link.href)}
+                tabIndex={isMobileMenuOpen ? 0 : -1}
+                className="flex w-full items-center justify-between py-4 text-left font-condensed text-3xl font-bold uppercase"
+              >
+                <span>{link.label}</span>
+                <span className="text-sm font-normal text-white/40">0{index + 1}</span>
               </button>
             ))}
           </div>
-
-          {/* CTA & Mobile Menu */}
-          <div className="flex items-center gap-4">
-            <a
-              href="tel:+27649865970"
-              className="hidden sm:flex items-center gap-2 bg-brand-orange text-brand-dark px-4 py-2 font-condensed font-bold text-sm hover:bg-black hover:text-white transition-colors duration-300"
-            >
-              <Phone className="h-4 w-4" />
-              064 986 5970
-            </a>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`lg:hidden w-10 h-10 flex items-center justify-center ${isScrolled ? 'text-brand-dark' : 'text-white'}`}
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      <div
-      className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
-        isMobileMenuOpen
-          ? 'opacity-100 pointer-events-auto'
-          : 'opacity-0 pointer-events-none'
-      }`}
-      >
-      <div
-        className="absolute inset-0 bg-white"
-        onClick={() => setIsMobileMenuOpen(false)}
-      />
-      <div
-        className={`absolute top-20 left-0 right-0 bg-white border-t border-brand-orange p-6 transition-transform duration-500 ${
-          isMobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
-        <div className="space-y-4">
-          {navLinks.map((link, index) => (
-            <button
-              key={link.label}
-              onClick={() => scrollToSection(link.href)}
-              className="block w-full text-left text-brand-dark font-condensed text-xl py-3 border-b border-brand-dark/10 hover:text-brand-orange transition-colors duration-300"
-              style={{
-                animationDelay: `${index * 0.1}s`,
-              }}
-            >
-              {link.label.toUpperCase()}
-            </button>
-          ))}
           <a
             href="tel:+27649865970"
-            className="flex items-center justify-center gap-2 bg-brand-orange text-brand-dark px-6 py-4 font-condensed font-bold mt-6"
+            tabIndex={isMobileMenuOpen ? 0 : -1}
+            className="mt-7 flex min-h-14 items-center justify-center gap-3 bg-brand-orange px-6 font-bold uppercase tracking-wide text-brand-dark"
           >
-            <Phone className="h-5 w-5" />
-            CALL NOW: 064 986 5970
+            <Phone className="h-4 w-4" />
+            Call 064 986 5970
           </a>
         </div>
-      </div>
       </div>
     </>
   );

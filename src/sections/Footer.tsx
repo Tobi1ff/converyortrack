@@ -108,7 +108,7 @@ export function Footer() {
               <Facebook className="h-6 w-6" />
             </a>
             <span className="text-gray-400 text-sm">
-              Emergency: <span className="text-brand-orange font-bold">+27 64 986 5970</span>
+              Emergency: <a href="tel:+27731261959" className="text-brand-orange font-bold transition-colors hover:text-white">+27 73 126 1959</a>
             </span>
           </div>
         </div>

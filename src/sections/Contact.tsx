@@ -18,26 +18,31 @@ const contactInfo = [
     icon: MapPin,
     label: 'Address',
     value: '1116 Zone E, Namakgale, Phalabowa 1391',
+    href: 'https://maps.google.com/?q=1116+Zone+E+Namakgale+Phalabowa+1391',
   },
   {
     icon: Phone,
     label: 'Phone',
     value: '064 986 5970',
+    href: 'tel:+27649865970',
   },
   {
     icon: Mail,
     label: 'Email',
     value: 'info@conveyortrack.co.za',
+    href: 'mailto:info@conveyortrack.co.za',
   },
   {
     icon: Mail,
     label: 'Quotations',
     value: 'quotations@conveyortrack.co.za',
+    href: 'mailto:quotations@conveyortrack.co.za',
   },
   {
     icon: AlertCircle,
     label: 'Emergency Line',
-    value: '+27 731 261 959',
+    value: '+27 73 126 1959',
+    href: 'tel:+27731261959',
     highlight: true,
   },
 ];
@@ -101,11 +106,11 @@ export function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-white overflow-hidden"
+      className="relative py-24 lg:py-32 bg-[#f2f0eb] overflow-hidden"
     >
       {/* Scanline Reveal Effect */}
       <div
-        className={`absolute inset-0 bg-white transition-all duration-1000 ${
+        className={`absolute inset-0 bg-[#f2f0eb] transition-all duration-1000 ${
           isVisible ? 'clip-path-full' : 'clip-path-hidden'
         }`}
         style={{
@@ -187,13 +192,14 @@ export function Contact() {
                     </div>
                     <div>
                       <div className="text-brand-dark/60 text-sm mb-1">{info.label}</div>
-                      <div
+                      <a
+                        href={info.href}
                         className={`font-medium ${
                           info.highlight ? 'text-brand-orange text-lg' : 'text-brand-dark'
-                        }`}
+                        } transition-colors hover:text-brand-orange`}
                       >
                         {info.value}
-                      </div>
+                      </a>
                     </div>
                   </div>
                 ))}

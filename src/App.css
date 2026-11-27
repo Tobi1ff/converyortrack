@@ -5,6 +5,21 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ffa12e;
+  outline-offset: 4px;
+}
+
 /* Selection color */
 ::selection {
   background-color: #ffa12e;
