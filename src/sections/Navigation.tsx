@@ -52,6 +52,11 @@ export function Navigation() {
             />
           </button>
 
+          <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center leading-none lg:hidden">
+            <span className="text-sm font-bold uppercase">Level 1</span>
+            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-brand-gray">BBBEE</span>
+          </div>
+
           <div className="hidden items-center gap-7 lg:flex">
             {navLinks.map((link) => (
               <button

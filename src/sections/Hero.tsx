@@ -19,7 +19,6 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pb-24 pt-28 sm:px-8 lg:px-16 xl:px-24">
         <div className="max-w-4xl">
           <div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-white/75 sm:text-sm">
-            <span className="h-px w-10 bg-brand-orange" />
             Conveyor belt solutions · Limpopo, South Africa
           </div>
           <h1 className="max-w-4xl font-condensed text-6xl font-bold uppercase leading-[0.88] tracking-tight sm:text-7xl md:text-8xl lg:text-[7.5rem]">
@@ -62,7 +61,7 @@ export function Hero() {
           </button>
         </div>
 
-        <div className="absolute right-6 top-28 border-l-2 border-brand-orange bg-brand-dark/65 px-4 py-3 backdrop-blur-sm sm:right-8 lg:right-16 xl:right-24">
+        <div className="absolute right-6 top-28 hidden border-l-2 border-brand-orange bg-brand-dark/65 px-4 py-3 backdrop-blur-sm lg:block lg:right-16 xl:right-24">
           <div className="text-lg font-bold leading-none">Level 1</div>
           <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">BBBEE</div>
         </div>
